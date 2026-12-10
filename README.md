@@ -18,6 +18,7 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - FFmpeg-backed media inspection, frame extraction, contact-sheet, and SSIM comparison CLI.
 - Optional OpenCV optical-flow analyzer with motion samples and candidate scene-change detection.
 - Editable Remotion sample composition.
+- Responsive Portuguese service website with an automated GitHub Pages deployment workflow and a privacy-conscious briefing form.
 - Project brief template, security policy, and GitHub Actions validation, including CodeQL, OpenSSF Scorecard, Gitleaks, zizmor, and SkillSpector.
 - Official OpenAI / Claude agent integration references and Dependabot updates.
 
@@ -34,6 +35,7 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - `templates/project/` — reusable production brief.
 - `business/` and `templates/*-pt-br.md` — first-revenue playbook, client briefing, and proposal templates.
 - `tools/client_pipeline.py` — private local lead tracker and quote calculator; records stay in ignored `.local/` data.
+- `site/` — public-facing service page and initial client briefing; see `docs/site-and-deployment.md`.
 
 ## Quick start
 
@@ -93,7 +95,7 @@ npm run preview
 npm run render
 ```
 
-Read `docs/first-run.md` for the complete setup. See `docs/agent-integrations.md` for official OpenAI/Claude sources and the security pipeline.
+Read `docs/first-run.md` for the complete setup. The service page source is in `site/`; deployment and contact activation requirements are documented in `docs/site-and-deployment.md`. See `docs/agent-integrations.md` for official OpenAI/Claude sources and the security pipeline.
 
 ## Commercial validation
 
@@ -139,6 +141,8 @@ See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 - [x] Add OpenSSF Scorecard, CodeQL, Gitleaks, zizmor, SkillSpector, and Dependabot automation.
 - [x] Document official OpenAI and Anthropic agent integration sources and their limitations.
 - [x] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
+- [x] Build the public-facing service website and automated GitHub Pages workflow.
+- [ ] Enable GitHub Pages in repository settings and configure a monitored business contact address.
 
 ## Contributions
 

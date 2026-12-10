@@ -84,3 +84,13 @@ See [docs/agent-integrations.md](docs/agent-integrations.md) for versions, scope
 | `tools/client_pipeline.py` | Private local lead tracking and service quote calculation. | Lead CRUD and pricing assumptions → local JSON records and quote breakdown. |
 
 Client records default to `.local/client-pipeline.json`, which is excluded from Git. Do not move private client data into public issues or committed files.
+
+
+## Client acquisition and public presence
+
+The `site/` directory contains the responsive Portuguese service page and client
+briefing form. `.github/workflows/pages.yml` validates and publishes it through
+GitHub Pages. The repository owner must enable GitHub Pages with GitHub Actions
+as the build source in repository settings. A monitored business email must be
+configured in `site/config.js` before the briefing form can send a request.
+See `docs/site-and-deployment.md`.
