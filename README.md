@@ -71,6 +71,14 @@ python tools/media_inspect.py frames reference.mp4 --out work/frames --fps 2
 python tools/media_inspect.py contact-sheet reference.mp4 --out work/contact-sheet.jpg --count 24
 python tools/media_inspect.py compare reference.mp4 reconstruction.mp4
 
+# Compare motion timing and per-segment motion after generating both JSON reports
+python tools/compare_motion.py work/reference.json work/reconstruction.json --out work/comparison.json
+
+# Track leads privately and calculate service price floors
+python tools/client_pipeline.py lead add --business "Studio Exemplo" --service "Vídeo vertical" --channel "Instagram"
+python tools/client_pipeline.py lead list
+python tools/client_pipeline.py quote --hours 4 --hourly-rate 60 --costs 25 --fees-percent 5 --contingency-percent 10
+
 # Optional: install OpenCV and estimate motion / candidate cuts
 python -m pip install opencv-python-headless
 python tools/motion_analyze.py reference.mp4 --sample-every 2 --out work/motion-report.json

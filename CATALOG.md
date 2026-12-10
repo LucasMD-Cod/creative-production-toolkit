@@ -74,3 +74,13 @@ Use Openverse to discover candidates, then retain the asset URL, creator, licens
 | [CodeQL](https://github.com/github/codeql) | Static application security analysis | Analyze Python and TypeScript/JavaScript code | CI uploads code-scanning results. |
 
 See [docs/agent-integrations.md](docs/agent-integrations.md) for versions, scope, and operational notes.
+
+
+## First-party operational tools
+
+| Tool | Purpose | Inputs / outputs |
+|---|---|---|
+| `tools/compare_motion.py` | Estimate temporal offset and compare reference/reconstruction motion curves by segment. | Two motion-analysis JSON reports → alignment, correlation, MAE/RMSE, segment metrics. |
+| `tools/client_pipeline.py` | Private local lead tracking and service quote calculation. | Lead CRUD and pricing assumptions → local JSON records and quote breakdown. |
+
+Client records default to `.local/client-pipeline.json`, which is excluded from Git. Do not move private client data into public issues or committed files.
