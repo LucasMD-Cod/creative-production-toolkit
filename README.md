@@ -106,11 +106,11 @@ See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 - [x] Confirm GitHub write permissions.
 - [x] Create project foundation and routing documentation.
 - [x] Add Bash and PowerShell skill installers.
-- [x] Add environment diagnostics and media-inspection automation.
-- [x] Add a Remotion sample project.
+- [x] Add environment diagnostics, media-inspection, and project-scaffolding automation.
+- [x] Add a Remotion sample project and verify a cloud render.
 - [x] Add CI validation for Python and shell scripts.
 - [ ] Validate every upstream license, release, and compatibility in detail.
-- [ ] Run the sample render on the user's workstation.
+- [ ] Install the local toolchain on the user's workstation (script prepared; local execution requires the user's device).
 - [ ] Pilot reverse engineering with an authorized reference supplied by the user.
 - [ ] Add deeper automated motion metrics and platform-specific setup.
 
