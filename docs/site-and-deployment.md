@@ -5,17 +5,11 @@ quando o conteúdo muda na branch `main`.
 
 ## Ativar o canal comercial
 
-O endereço profissional de recebimento ainda não foi informado. Antes de divulgar
-o site para captar clientes:
+## Canal comercial configurado
 
-1. Copie `site/config.js.example` para `site/config.js`.
-2. Configure um endereço profissional monitorado em `contactEmail`.
-3. Não publique um endereço pessoal sem decidir que ele será público.
-4. Faça commit de `site/config.js`.
-
-Sem um endereço válido, o formulário informa que o canal está em configuração e
-não tenta transmitir os dados. Com o endereço configurado, abre o aplicativo de
-e-mail do visitante com o briefing preenchido para revisão e envio manual.
+O formulário está configurado para preparar solicitações destinadas a `lm140939@gmail.com`.
+Esse endereço fica público no código do site. O visitante revisa e envia a mensagem pelo
+aplicativo de e-mail; o site não transmite nem armazena o briefing por conta própria.
 
 ## GitHub Pages
 
