@@ -13,9 +13,11 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - Measurement-led animation reconstruction workflow.
 - Cross-platform agent-skill installers (Bash and PowerShell).
 - Workstation diagnostic script.
-- FFmpeg-backed media inspection, frame extraction, contact-sheet, and SSIM comparison CLI.\n- Optional OpenCV optical-flow analyzer with motion samples and candidate scene-change detection.
+- FFmpeg-backed media inspection, frame extraction, contact-sheet, and SSIM comparison CLI.
+- Optional OpenCV optical-flow analyzer with motion samples and candidate scene-change detection.
 - Editable Remotion sample composition.
-- Project brief template, license/security policy, and GitHub Actions validation.
+- Project brief template, security policy, and GitHub Actions validation, including CodeQL, OpenSSF Scorecard, Gitleaks, zizmor, and SkillSpector.
+- Official OpenAI / Claude agent integration references and Dependabot updates.
 
 ## Project map
 
@@ -23,10 +25,12 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - `.agents/skills/creative-production/SKILL.md` — repository-discoverable skill.
 - `CATALOG.md` — inventory and routing guide.
 - `docs/` — production, reverse engineering, first-run, installation, and rights documentation.
-- `tools/media_inspect.py` — FFmpeg-backed media QA helper.\n- `tools/motion_analyze.py` — optional optical-flow motion report; see `docs/motion-analysis.md`.
+- `tools/media_inspect.py` — FFmpeg-backed media QA helper.
+- `tools/motion_analyze.py` — optional optical-flow motion report; see `docs/motion-analysis.md`.
 - `scripts/` — installers and environment diagnostics.
 - `examples/remotion-motion-demo/` — editable 8-second Remotion sample.
-- `templates/project/` — reusable production brief.\n- `business/` and `templates/*-pt-br.md` — first-revenue playbook, client briefing, and proposal templates.
+- `templates/project/` — reusable production brief.
+- `business/` and `templates/*-pt-br.md` — first-revenue playbook, client briefing, and proposal templates.
 
 ## Quick start
 
@@ -62,7 +66,11 @@ Inspect media:
 python tools/media_inspect.py probe reference.mp4
 python tools/media_inspect.py frames reference.mp4 --out work/frames --fps 2
 python tools/media_inspect.py contact-sheet reference.mp4 --out work/contact-sheet.jpg --count 24
-python tools/media_inspect.py compare reference.mp4 reconstruction.mp4\n\n# Optional: install OpenCV and estimate motion / candidate cuts\npython -m pip install opencv-python-headless\npython tools/motion_analyze.py reference.mp4 --sample-every 2 --out work/motion-report.json
+python tools/media_inspect.py compare reference.mp4 reconstruction.mp4
+
+# Optional: install OpenCV and estimate motion / candidate cuts
+python -m pip install opencv-python-headless
+python tools/motion_analyze.py reference.mp4 --sample-every 2 --out work/motion-report.json
 ```
 
 Run the Remotion example:
@@ -76,7 +84,11 @@ npm run render
 
 Read `docs/first-run.md` for the complete setup.
 
-## Commercial validation\n\nThe first monetization route is a productized short-video / motion-design service. The commercial playbook defines a 14-day demand test, pricing floor formula, delivery workflow, and metrics. Start with `business/monetization-playbook-pt-br.md`; use the client intake and proposal templates. No revenue is assumed until a real client pays and accepts a delivery.\n\n## Tool routing
+## Commercial validation
+
+The first monetization route is a productized short-video / motion-design service. The commercial playbook defines a 14-day demand test, pricing floor formula, delivery workflow, and metrics. Start with `business/monetization-playbook-pt-br.md`; use the client intake and proposal templates. No revenue is assumed until a real client pays and accepts a delivery.
+
+## Tool routing
 
 - Motion principles: LottieFiles Motion Design Skill.
 - Authorized motion analysis: Reanimate.
@@ -112,7 +124,8 @@ See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 - [ ] Validate every upstream license, release, and compatibility in detail.
 - [ ] Install the local toolchain on the user's workstation (script prepared; local execution requires the user's device).
 - [ ] Pilot reverse engineering with an authorized reference supplied by the user.
-- [x] Add optional optical-flow motion metrics, candidate scene-change detection, tests, and usage documentation.\n- [ ] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
+- [x] Add optional optical-flow motion metrics, candidate scene-change detection, tests, and usage documentation.
+- [ ] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
 
 ## Contributions
 
