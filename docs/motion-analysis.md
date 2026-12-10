@@ -12,30 +12,36 @@ Install the optional dependency:
 
 ```bash
 python -m pip install opencv-python-headless
-python tools/motion_analyze.py reference.mp4 --sample-every 2 --width 640 --out work/motion-report.json
+python tools/motion_analyze.py reference.mp4 --sample-every 2 --width 640 --out work/reference.json
+python tools/motion_analyze.py reconstruction.mp4 --sample-every 2 --width 640 --out work/reconstruction.json
+python tools/compare_motion.py work/reference.json work/reconstruction.json --max-offset 3 --segment-seconds 2 --out work/comparison.json
 ```
 
 Use `--sample-every 1` for denser sampling, and tune `--scene-threshold`
 between 0 and 1 for cut sensitivity. A higher threshold is more conservative.
 
-## How to use the report
+## Temporal alignment and segment comparison
 
-1. Confirm the reported source dimensions, frame rate, and duration.
-2. Review candidate scene changes against the contact sheet; histogram changes
-   can also be caused by flashes, large color changes, or rapid movement.
-3. Plot `median_flow_px` over time to find motion bursts, pauses, and likely
-   transition boundaries.
-4. Compare reference and reconstruction at matching timestamps and dimensions.
-5. Adjust timing and easing based on the actual sequence, then render again.
+`tools/compare_motion.py` searches a bounded timing offset by correlating the
+reference and reconstruction's motion-magnitude curves. It then reports the
+estimated offset, curve correlation, mean absolute error (MAE), root mean square
+error (RMSE), and per-segment median motion values. The offset convention is
+explicit: compare reference time `t` with reconstruction time `t + offset`.
+
+Use this as a diagnostic to locate timing drift and motion sections that need
+attention. The tool interpolates between sampled points, so use comparable
+sampling rates and analyze videos with the same general framing and scale.
 
 ## Interpretation limits
 
 Optical flow measures apparent image-plane movement, not semantic object tracks.
 Camera motion, parallax, cuts, blur, occlusion, and compression can distort it.
 The analyzer does not infer original keyframes, easing functions, layer hierarchy,
-or design intent. Treat its output as evidence for a human-reviewed motion
-specification, not as an automatic claim of pixel-perfect reconstruction.
+or design intent. The comparison uses a global motion signal and cannot prove
+visual or semantic equivalence. Treat the reports as evidence for a
+human-reviewed motion specification, not as an automatic claim of pixel-perfect
+reconstruction.
 
-For numerical render comparison, continue to use the existing FFmpeg SSIM
-command after aligning duration, frame rate, and frame dimensions. SSIM is
-sensitive to alignment and does not replace visual review.
+For numerical render comparison, use the existing FFmpeg SSIM command after
+aligning duration, frame rate, and frame dimensions. SSIM is sensitive to
+alignment and does not replace visual review.
