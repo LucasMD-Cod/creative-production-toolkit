@@ -3,52 +3,111 @@
 A modular, agent-oriented workspace for creative production: motion design, animation, 2D/3D visuals, audio, video post-production, and authorized visual reverse engineering.
 
 **Owner:** LucasMD-Cod  
-**Status:** Foundation / v0.1  
-**Principle:** orchestrate specialist tools; do not pretend that a repository, skill, API, or desktop application is interchangeable with another.
+**Status:** Foundation + first automation / v0.2  
+**Principle:** orchestrate specialist tools; do not pretend a repository, skill, API, or desktop application is interchangeable with another.
 
-## Goals
+## What is included
 
-1. Turn creative briefs into repeatable production workflows.
-2. Route each task to the most suitable tool or skill.
-3. Reconstruct motion from references the user owns or is authorized to analyze.
-4. Produce editable source projects where possible, plus reviewable renders.
-5. Track dependencies, licenses, compatibility, and validation status.
-6. Keep workflows portable across agent environments instead of assuming one specific assistant.
+- Agent operating rules and a reusable creative-production skill.
+- Catalog and routing guide for all upstream resources in scope.
+- Measurement-led animation reconstruction workflow.
+- Cross-platform agent-skill installers (Bash and PowerShell).
+- Workstation diagnostic script.
+- FFmpeg-backed media inspection, frame extraction, contact-sheet, and SSIM comparison CLI.
+- Editable Remotion sample composition.
+- Project brief template, license/security policy, and GitHub Actions validation.
 
 ## Project map
 
 - `AGENTS.md` — operating rules for coding agents.
-- `CATALOG.md` — inventory and routing guide for the resources in scope.
-- `docs/reverse-engineering-workflow.md` — measurement-led animation reconstruction process.
-- `docs/production-pipeline.md` — end-to-end production workflow.
-- `skills/creative-production/SKILL.md` — reusable entry-point skill.
-- `scripts/install-agent-skills.sh` — optional installer for compatible Agent Skills; it does not install desktop applications.
+- `.agents/skills/creative-production/SKILL.md` — repository-discoverable skill.
+- `CATALOG.md` — inventory and routing guide.
+- `docs/` — production, reverse engineering, first-run, installation, and rights documentation.
+- `tools/media_inspect.py` — FFmpeg-backed media QA helper.
+- `scripts/` — installers and environment diagnostics.
+- `examples/remotion-motion-demo/` — editable 8-second Remotion sample.
+- `templates/project/` — reusable production brief.
 
 ## Quick start
 
-1. Read `AGENTS.md` and `CATALOG.md`.
-2. Identify the deliverable: source project, rendered video, animation asset, analysis, or a combination.
-3. Check the tool's official documentation and license before installing or redistributing it.
-4. Use the relevant workflow under `docs/`.
-5. Record versions, commands, source assets, and validation results.
+Clone the repository, then inspect the workstation:
+
+```bash
+git clone https://github.com/LucasMD-Cod/creative-production-toolkit.git
+cd creative-production-toolkit
+python scripts/check-environment.py
+```
+
+Install agent skills only if your target agent supports the Skills CLI and you have reviewed upstream terms:
+
+```bash
+bash scripts/install-agent-skills.sh
+```
+
+Windows PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-agent-skills.ps1
+```
+
+Inspect media:
+
+```bash
+python tools/media_inspect.py probe reference.mp4
+python tools/media_inspect.py frames reference.mp4 --out work/frames --fps 2
+python tools/media_inspect.py contact-sheet reference.mp4 --out work/contact-sheet.jpg --count 24
+python tools/media_inspect.py compare reference.mp4 reconstruction.mp4
+```
+
+Run the Remotion example:
+
+```bash
+cd examples/remotion-motion-demo
+npm install
+npm run preview
+npm run render
+```
+
+Read `docs/first-run.md` for the complete setup.
+
+## Tool routing
+
+- Motion principles: LottieFiles Motion Design Skill.
+- Authorized motion analysis: Reanimate.
+- Cinematic direction: Cinetic and Motionmaxxing.
+- Programmatic video: Remotion.
+- Art-driven motion: Huashu Art Motion.
+- 3D authoring: Blender + Blender Skills.
+- Mathematical explainers: Manim.
+- Web 3D and effects: React Postprocessing + Three Quarks + Tweakpane.
+- Audio: librosa + WhisperX.
+- Media processing: FFmpeg.
+- Openly licensed asset discovery: Openverse (verify each asset's license).
+
+See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 
 ## Important boundaries
 
 - This repository is an orchestration layer, not a bundle containing every upstream project.
-- The installer only installs the explicitly listed Agent Skills through the upstream `skills` CLI. It does not install Blender, FFmpeg, Manim, WhisperX, or other system dependencies.
-- Never copy upstream code or skill files into this repository without checking their license and attribution requirements.
+- Installers add upstream Agent Skills only. They do not install Blender, FFmpeg, Python, browsers, GPU drivers, or desktop applications.
+- Do not copy upstream code or skill files into this repository without checking license and attribution requirements.
 - Reverse engineering is limited to user-owned material, public-domain material, or references for which the user has permission. Recreate general motion principles; do not reproduce protected branding, artwork, or proprietary source assets without authorization.
-- Do not claim a tool is installed or tested unless that has actually been verified on the target machine.
+- Do not claim a tool is installed or tested unless verified on the target machine.
+- Keep secrets, private media, caches, and large renders out of Git.
 
-## Initial milestones
+## Milestones
 
-- [x] Confirm GitHub repository access and write permissions.
-- [x] Create the project foundation and tool-routing documentation.
-- [ ] Validate upstream repositories, versions, licenses, and installation commands.
-- [ ] Add platform-specific setup and environment checks.
-- [ ] Build reusable project templates and QA automation.
-- [ ] Run an end-to-end pilot using a user-authorized reference.
+- [x] Confirm GitHub write permissions.
+- [x] Create project foundation and routing documentation.
+- [x] Add Bash and PowerShell skill installers.
+- [x] Add environment diagnostics and media-inspection automation.
+- [x] Add a Remotion sample project.
+- [x] Add CI validation for Python and shell scripts.
+- [ ] Validate every upstream license, release, and compatibility in detail.
+- [ ] Run the sample render on the user's workstation.
+- [ ] Pilot reverse engineering with an authorized reference supplied by the user.
+- [ ] Add deeper automated motion metrics and platform-specific setup.
 
 ## Contributions
 
-Keep changes modular. Every new integration should document: purpose, upstream URL, license, prerequisites, install method, supported environments, input/output, and a minimal validation procedure.
+Every new integration must document canonical upstream URL, version/date checked, license, prerequisites, install/update method, supported environments, inputs/outputs, security implications, and a minimal smoke test.
