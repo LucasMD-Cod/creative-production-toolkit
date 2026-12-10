@@ -13,7 +13,7 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - Measurement-led animation reconstruction workflow.
 - Cross-platform agent-skill installers (Bash and PowerShell).
 - Workstation diagnostic script.
-- FFmpeg-backed media inspection, frame extraction, contact-sheet, and SSIM comparison CLI.
+- FFmpeg-backed media inspection, frame extraction, contact-sheet, and SSIM comparison CLI.\n- Optional OpenCV optical-flow analyzer with motion samples and candidate scene-change detection.
 - Editable Remotion sample composition.
 - Project brief template, license/security policy, and GitHub Actions validation.
 
@@ -23,7 +23,7 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - `.agents/skills/creative-production/SKILL.md` — repository-discoverable skill.
 - `CATALOG.md` — inventory and routing guide.
 - `docs/` — production, reverse engineering, first-run, installation, and rights documentation.
-- `tools/media_inspect.py` — FFmpeg-backed media QA helper.
+- `tools/media_inspect.py` — FFmpeg-backed media QA helper.\n- `tools/motion_analyze.py` — optional optical-flow motion report; see `docs/motion-analysis.md`.
 - `scripts/` — installers and environment diagnostics.
 - `examples/remotion-motion-demo/` — editable 8-second Remotion sample.
 - `templates/project/` — reusable production brief.
@@ -62,7 +62,7 @@ Inspect media:
 python tools/media_inspect.py probe reference.mp4
 python tools/media_inspect.py frames reference.mp4 --out work/frames --fps 2
 python tools/media_inspect.py contact-sheet reference.mp4 --out work/contact-sheet.jpg --count 24
-python tools/media_inspect.py compare reference.mp4 reconstruction.mp4
+python tools/media_inspect.py compare reference.mp4 reconstruction.mp4\n\n# Optional: install OpenCV and estimate motion / candidate cuts\npython -m pip install opencv-python-headless\npython tools/motion_analyze.py reference.mp4 --sample-every 2 --out work/motion-report.json
 ```
 
 Run the Remotion example:
@@ -112,7 +112,7 @@ See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 - [ ] Validate every upstream license, release, and compatibility in detail.
 - [ ] Install the local toolchain on the user's workstation (script prepared; local execution requires the user's device).
 - [ ] Pilot reverse engineering with an authorized reference supplied by the user.
-- [ ] Add deeper automated motion metrics and platform-specific setup.
+- [x] Add optional optical-flow motion metrics, candidate scene-change detection, tests, and usage documentation.\n- [ ] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
 
 ## Contributions
 
