@@ -1,5 +1,7 @@
 # Creative Production Toolkit
 
+[![Validate toolkit](https://github.com/LucasMD-Cod/creative-production-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/LucasMD-Cod/creative-production-toolkit/actions/workflows/validate.yml) [![Security checks](https://github.com/LucasMD-Cod/creative-production-toolkit/actions/workflows/security.yml/badge.svg)](https://github.com/LucasMD-Cod/creative-production-toolkit/actions/workflows/security.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/LucasMD-Cod/creative-production-toolkit/badge)](https://scorecard.dev/viewer/?uri=github.com/LucasMD-Cod/creative-production-toolkit)
+
 A modular, agent-oriented workspace for creative production: motion design, animation, 2D/3D visuals, audio, video post-production, and authorized visual reverse engineering.
 
 **Owner:** LucasMD-Cod  
@@ -82,7 +84,7 @@ npm run preview
 npm run render
 ```
 
-Read `docs/first-run.md` for the complete setup.
+Read `docs/first-run.md` for the complete setup. See `docs/agent-integrations.md` for official OpenAI/Claude sources and the security pipeline.
 
 ## Commercial validation
 
@@ -125,6 +127,8 @@ See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 - [ ] Install the local toolchain on the user's workstation (script prepared; local execution requires the user's device).
 - [ ] Pilot reverse engineering with an authorized reference supplied by the user.
 - [x] Add optional optical-flow motion metrics, candidate scene-change detection, tests, and usage documentation.
+- [x] Add OpenSSF Scorecard, CodeQL, Gitleaks, zizmor, SkillSpector, and Dependabot automation.
+- [x] Document official OpenAI and Anthropic agent integration sources and their limitations.
 - [ ] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
 
 ## Contributions
