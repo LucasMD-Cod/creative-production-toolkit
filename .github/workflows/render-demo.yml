@@ -1,6 +1,11 @@
 name: Render Remotion sample
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/remotion-motion-demo/**'
+      - '.github/workflows/render-demo.yml'
   workflow_dispatch:
 
 permissions:
