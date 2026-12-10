@@ -19,8 +19,8 @@ jobs:
     if: ${{ github.event.repository.default_branch == github.ref_name }}
     runs-on: ubuntu-latest
     permissions:
-      security-events: write
-      id-token: write
+      security-events: write # Required to publish the Scorecard SARIF report to code scanning.
+      id-token: write # Required for Scorecard's OIDC-based publication and provenance.
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

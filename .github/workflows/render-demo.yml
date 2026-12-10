@@ -8,24 +8,32 @@ on:
       - '.github/workflows/render-demo.yml'
   workflow_dispatch:
 
+concurrency:
+  group: render-demo-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   render:
+    name: Render and package sample video
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: examples/remotion-motion-demo
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: examples/remotion-motion-demo/package.json
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Render sample video
         run: npm run render
       - name: Upload rendered sample

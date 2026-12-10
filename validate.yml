@@ -1,0 +1,63 @@
+name: Validate toolkit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Compile Python tools
+        run: python -m compileall -q tools tests scripts
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Check CLI help
+        run: |
+          python tools/media_inspect.py --help
+          python scripts/check-environment.py
+
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate shell syntax
+        run: bash -n scripts/install-agent-skills.sh
+
+  remotion:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/remotion-motion-demo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: examples/remotion-motion-demo/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check composition
+        run: npx tsc --noEmit
+
+  motion-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install optional motion-analysis dependency
+        run: python -m pip install -r requirements-motion.txt
+      - name: Run motion-analysis unit and generated-video integration tests
+        run: python -m unittest discover -s tests -p 'test_motion_analyze.py' -v
