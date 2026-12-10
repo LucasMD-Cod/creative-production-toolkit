@@ -58,3 +58,19 @@ Use Openverse to discover candidates, then retain the asset URL, creator, licens
 - Inputs, outputs, and expected resource usage.
 - Security/privacy implications.
 - Minimal smoke test and known limitations.
+
+
+## Agent platform and security integrations
+
+| Resource | Type | Best use | Integration notes |
+|---|---|---|---|
+| [Anthropic Skills](https://github.com/anthropics/skills) | Official agent skills | Claude skill examples and production patterns | Reference upstream; scan individual skills before installing. |
+| [OpenAI Plugins](https://github.com/openai/plugins) | Official OpenAI plugin examples | OpenAI ecosystem extensions | Verify each plugin's permissions, data access, and current docs. |
+| [Agent Skills specification](https://github.com/agentskills/agentskills) | Open standard | Portable skill structure across agents | Use for metadata and interoperability. |
+| [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | Security scanner | Static review of skills, prompt injection, exfiltration, MCP permissions | CI uses v2.13.9 with LLM analysis disabled. |
+| [OpenSSF Scorecard](https://github.com/ossf/scorecard) | Supply-chain security | Assess repository security posture | CI publishes results for this public repository. |
+| [zizmor](https://github.com/zizmorcore/zizmor) | Workflow static analyzer | Detect unsafe GitHub Actions patterns | CI audits workflow definitions. |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Secret scanner | Detect tokens and credentials in Git history | CI scans history on pushes and pull requests. |
+| [CodeQL](https://github.com/github/codeql) | Static application security analysis | Analyze Python and TypeScript/JavaScript code | CI uploads code-scanning results. |
+
+See [docs/agent-integrations.md](docs/agent-integrations.md) for versions, scope, and operational notes.
