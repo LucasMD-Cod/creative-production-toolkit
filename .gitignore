@@ -40,3 +40,7 @@ output/
 *.key
 .DS_Store
 Thumbs.db
+
+# Security scan output
+security-reports/
+skill-report.md
