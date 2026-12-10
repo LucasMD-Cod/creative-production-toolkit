@@ -50,6 +50,12 @@ Windows PowerShell:
 powershell -ExecutionPolicy Bypass -File .\scripts\install-agent-skills.ps1
 ```
 
+Create a new production workspace:
+
+```bash
+python tools/new_project.py "My First Film" --root ./projects
+```
+
 Inspect media:
 
 ```bash
