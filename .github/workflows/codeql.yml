@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write
-      actions: read
+      security-events: write # Required to publish CodeQL SARIF findings to GitHub code scanning.
+      actions: read # Required by CodeQL to inspect workflow and build metadata.
     strategy:
       fail-fast: false
       matrix:

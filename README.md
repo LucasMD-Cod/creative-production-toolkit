@@ -129,7 +129,7 @@ See `CATALOG.md` and `docs/tool-installation-matrix.md` for details.
 - [x] Add optional optical-flow motion metrics, candidate scene-change detection, tests, and usage documentation.
 - [x] Add OpenSSF Scorecard, CodeQL, Gitleaks, zizmor, SkillSpector, and Dependabot automation.
 - [x] Document official OpenAI and Anthropic agent integration sources and their limitations.
-- [ ] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
+- [x] Add reference-vs-reconstruction temporal alignment and per-segment motion comparison.
 
 ## Contributions
 
