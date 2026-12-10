@@ -26,7 +26,7 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - `tools/media_inspect.py` — FFmpeg-backed media QA helper.\n- `tools/motion_analyze.py` — optional optical-flow motion report; see `docs/motion-analysis.md`.
 - `scripts/` — installers and environment diagnostics.
 - `examples/remotion-motion-demo/` — editable 8-second Remotion sample.
-- `templates/project/` — reusable production brief.
+- `templates/project/` — reusable production brief.\n- `business/` and `templates/*-pt-br.md` — first-revenue playbook, client briefing, and proposal templates.
 
 ## Quick start
 
@@ -76,7 +76,7 @@ npm run render
 
 Read `docs/first-run.md` for the complete setup.
 
-## Tool routing
+## Commercial validation\n\nThe first monetization route is a productized short-video / motion-design service. The commercial playbook defines a 14-day demand test, pricing floor formula, delivery workflow, and metrics. Start with `business/monetization-playbook-pt-br.md`; use the client intake and proposal templates. No revenue is assumed until a real client pays and accepts a delivery.\n\n## Tool routing
 
 - Motion principles: LottieFiles Motion Design Skill.
 - Authorized motion analysis: Reanimate.
