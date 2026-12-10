@@ -1,0 +1,85 @@
+name: Publish portfolio site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate public site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate structure and contact configuration
+        run: |
+          test -s site/index.html
+          test -s site/styles.css
+          test -s site/app.js
+          test -s site/config.js.example
+          if [ -f site/config.js ]; then
+            if grep -q 'your-business-email@example.com' site/config.js; then
+              echo "Replace the example email before enabling contact." >&2
+              exit 1
+            fi
+          fi
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids, self.links, self.tags = set(), [], set()
+                  self.errors = []
+              def handle_starttag(self, tag, attrs):
+                  self.tags.add(tag)
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      if attrs["id"] in self.ids:
+                          self.errors.append("duplicate id: " + attrs["id"])
+                      self.ids.add(attrs["id"])
+                  if tag == "a" and attrs.get("href", "").startswith("#"):
+                      self.links.append(attrs["href"][1:])
+          parser = Check()
+          parser.feed(Path("site/index.html").read_text(encoding="utf-8"))
+          missing = [link for link in parser.links if link not in parser.ids]
+          required = {"main", "nav", "form", "h1"}
+          errors = parser.errors + ["missing anchor: " + x for x in missing]
+          errors += ["missing semantic element: " + x for x in sorted(required-parser.tags)]
+          if errors:
+              raise SystemExit("; ".join(errors))
+          print("Site structure and internal anchors validated.")
+          PY
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          if [ ! -f _site/config.js ]; then cp site/config.js.example _site/config.js; fi
+          rm -f _site/config.js.example
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

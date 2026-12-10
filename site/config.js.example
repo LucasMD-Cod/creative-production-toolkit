@@ -1,0 +1,2 @@
+/* Configure a monitored business inbox before publishing contact. */
+window.CREATIVE_CONFIG = { contactEmail: "your-business-email@example.com" };
