@@ -44,3 +44,6 @@ Thumbs.db
 # Security scan output
 security-reports/
 skill-report.md
+
+# Private local client pipeline data
+.local/

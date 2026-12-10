@@ -33,6 +33,7 @@ A modular, agent-oriented workspace for creative production: motion design, anim
 - `examples/remotion-motion-demo/` — editable 8-second Remotion sample.
 - `templates/project/` — reusable production brief.
 - `business/` and `templates/*-pt-br.md` — first-revenue playbook, client briefing, and proposal templates.
+- `tools/client_pipeline.py` — private local lead tracker and quote calculator; records stay in ignored `.local/` data.
 
 ## Quick start
 
