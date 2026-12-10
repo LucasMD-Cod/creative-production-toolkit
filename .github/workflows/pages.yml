@@ -3,7 +3,10 @@ name: Publish portfolio site
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths:
+      - "site/**"
+      - "examples/remotion-motion-demo/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 concurrency:
@@ -15,23 +18,33 @@ permissions:
 
 jobs:
   validate:
-    name: Validate public site
+    name: Render and validate public site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate structure and contact configuration
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: examples/remotion-motion-demo/package.json
+      - name: Install video dependencies
+        working-directory: examples/remotion-motion-demo
+        run: npm install --no-audit --no-fund
+      - name: Render Instagram portfolio film
+        working-directory: examples/remotion-motion-demo
+        run: npm run render:instagram
+      - name: Validate public site
         run: |
           test -s site/index.html
           test -s site/styles.css
           test -s site/app.js
-          test -s site/config.js.example
-          if [ -f site/config.js ]; then
-            if grep -q 'your-business-email@example.com' site/config.js; then
-              echo "Replace the example email before enabling contact." >&2
-              exit 1
-            fi
+          test -s site/config.js
+          test -s examples/remotion-motion-demo/renders/real-estate-film.mp4
+          if grep -q 'your-business-email@example.com' site/config.js; then
+            echo "Replace the example email before enabling contact." >&2
+            exit 1
           fi
           python - <<'PY'
           from html.parser import HTMLParser
@@ -50,21 +63,23 @@ jobs:
                       self.ids.add(attrs["id"])
                   if tag == "a" and attrs.get("href", "").startswith("#"):
                       self.links.append(attrs["href"][1:])
+                  if tag == "video" and not attrs.get("controls"):
+                      self.errors.append("portfolio video must have controls")
           parser = Check()
           parser.feed(Path("site/index.html").read_text(encoding="utf-8"))
           missing = [link for link in parser.links if link not in parser.ids]
-          required = {"main", "nav", "form", "h1"}
+          required = {"main", "nav", "form", "h1", "video"}
           errors = parser.errors + ["missing anchor: " + x for x in missing]
           errors += ["missing semantic element: " + x for x in sorted(required-parser.tags)]
           if errors:
               raise SystemExit("; ".join(errors))
-          print("Site structure and internal anchors validated.")
+          print("Site structure, portfolio video, and internal anchors validated.")
           PY
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
           cp -R site/. _site/
-          if [ ! -f _site/config.js ]; then cp site/config.js.example _site/config.js; fi
+          cp examples/remotion-motion-demo/renders/real-estate-film.mp4 _site/real-estate-film.mp4
           rm -f _site/config.js.example
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
@@ -75,8 +90,8 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     permissions:
-      pages: write # Required to publish the generated site to GitHub Pages.
-      id-token: write # Required by deploy-pages to authenticate the deployment with OIDC.
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
