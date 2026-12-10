@@ -31,3 +31,12 @@ The compare command uses FFmpeg SSIM and expects aligned videos with compatible 
 ## Production
 
 Copy templates/project/PROJECT_README.md into a new project folder. Complete the brief and rights table, create a storyboard, then follow docs/production-pipeline.md. Keep confidential footage out of external services unless explicitly authorized.
+
+
+## Optional Windows workstation bootstrap
+
+On Windows 10/11 with winget, run this from an elevated or permitted PowerShell session:
+
+    powershell -ExecutionPolicy Bypass -File .\\scripts\\install-windows-workstation.ps1
+
+It prompts before installing Git, Node.js LTS, Python 3.12, FFmpeg, Blender, Chrome, and Bun. Package IDs and availability can vary by source/region. Review the package list before accepting. Reopen PowerShell after installation and rerun the environment diagnostic.
