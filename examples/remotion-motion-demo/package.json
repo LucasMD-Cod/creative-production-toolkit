@@ -1,11 +1,12 @@
 {
   "name": "creative-toolkit-remotion-demo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "An editable motion-graphics sample for the Creative Production Toolkit",
+  "description": "Editable motion-graphics samples for the Creative Production Toolkit",
   "scripts": {
     "preview": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts MotionDemo renders/motion-demo.mp4"
+    "render": "remotion render src/index.ts MotionDemo renders/motion-demo.mp4",
+    "render:instagram": "remotion render src/index.ts RealEstateFilm renders/real-estate-film.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
