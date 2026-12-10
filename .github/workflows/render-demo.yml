@@ -1,0 +1,31 @@
+name: Render Remotion sample
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/remotion-motion-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: examples/remotion-motion-demo/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Render sample video
+        run: npm run render
+      - name: Upload rendered sample
+        uses: actions/upload-artifact@v4
+        with:
+          name: creative-toolkit-remotion-demo
+          path: examples/remotion-motion-demo/renders/motion-demo.mp4
+          if-no-files-found: error
