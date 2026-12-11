@@ -87,7 +87,7 @@ def main():
                 "setsar=1,eq=contrast=1.08:saturation=0.88:brightness=-0.018,"
                 "colorbalance=rs=0.025:gs=0.018:bs=-0.008,"
                 "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.12:t=fill,"
-                "drawbox=x=80:y=h*0.64:w=w-160:h=240:color=black@0.22:t=fill,"
+                "drawbox=x=80:y=1228:w=920:h=240:color=black@0.22:t=fill,"
                 f"drawtext=fontfile={BOLD}:textfile={title_files[0]}:reload=0:"
                 "fontcolor=white:fontsize=78:borderw=2:bordercolor=black@0.45:"
                 "x=(w-text_w)/2:y=h*0.66,"
