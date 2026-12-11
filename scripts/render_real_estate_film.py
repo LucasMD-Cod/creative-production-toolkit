@@ -72,8 +72,14 @@ def main():
                  "--user-agent","CreativeProductionPortfolio/1.0",url,"-o",str(source)])
             if source.stat().st_size < 100_000:
                 raise RuntimeError(f"Source {name} downloaded unexpectedly small")
-            title_file=work/f"title-{idx}.txt"
-            title_file.write_text(title,encoding="utf-8")
+            title_lines=title.splitlines()
+            if len(title_lines) != 2:
+                raise RuntimeError(f"Expected exactly two title lines for {name}")
+            title_files=[]
+            for line_no,line in enumerate(title_lines,1):
+                title_file=work/f"title-{idx}-{line_no}.txt"
+                title_file.write_text(line,encoding="utf-8")
+                title_files.append(title_file)
             part=work/f"part-{idx}.mp4"
             vf=(
                 "scale=1080:1920:force_original_aspect_ratio=increase,"
@@ -81,10 +87,13 @@ def main():
                 "setsar=1,eq=contrast=1.08:saturation=0.88:brightness=-0.018,"
                 "colorbalance=rs=0.025:gs=0.018:bs=-0.008,"
                 "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.12:t=fill,"
-                f"drawtext=fontfile={BOLD}:textfile={title_file}:reload=0:"
-                "fontcolor=white:fontsize=78:line_spacing=16:borderw=2:"
-                "bordercolor=black@0.45:box=1:boxcolor=black@0.18:boxborderw=24:"
+                "drawbox=x=80:y=h*0.64:w=w-160:h=240:color=black@0.22:t=fill,"
+                f"drawtext=fontfile={BOLD}:textfile={title_files[0]}:reload=0:"
+                "fontcolor=white:fontsize=78:borderw=2:bordercolor=black@0.45:"
                 "x=(w-text_w)/2:y=h*0.66,"
+                f"drawtext=fontfile={BOLD}:textfile={title_files[1]}:reload=0:"
+                "fontcolor=white:fontsize=78:borderw=2:bordercolor=black@0.45:"
+                "x=(w-text_w)/2:y=h*0.715,"
                 f"drawtext=fontfile={FONT}:text='CREATIVE PRODUCTION  /  IMÓVEIS':"
                 "fontcolor=0xC8F078:fontsize=22:"
                 "x=(w-text_w)/2:y=h*0.91"
