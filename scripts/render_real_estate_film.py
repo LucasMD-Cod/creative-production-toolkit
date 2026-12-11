@@ -76,8 +76,8 @@ def main():
             title_file.write_text(title,encoding="utf-8")
             part=work/f"part-{idx}.mp4"
             vf=(
-                "scale=1440:2560:force_original_aspect_ratio=increase,"
-                "crop=1440:2560:(in_w-out_w)/2:(in_h-out_h)/2,"
+                "scale=1080:1920:force_original_aspect_ratio=increase,"
+                "crop=1080:1920:(in_w-out_w)/2:(in_h-out_h)/2,"
                 "zoompan=z='min(zoom+0.00018,1.035)':d=1:s=1080x1920:fps=30,"
                 "setsar=1,eq=contrast=1.08:saturation=0.88:brightness=-0.018,"
                 "colorbalance=rs=0.025:gs=0.018:bs=-0.008,"
@@ -97,7 +97,7 @@ def main():
                     "boxborderw=22:x=(w-text_w)/2:y=h*0.82"
                 )
             run(["ffmpeg","-y","-ss","0.3","-i",str(source),"-t",str(duration),
-                 "-vf",vf,"-an","-r","30","-c:v","libx264","-preset","slow",
+                 "-vf",vf,"-an","-r","30","-c:v","libx264","-preset","medium",
                  "-crf","17","-pix_fmt","yuv420p","-movflags","+faststart",str(part)])
             parts.append(part)
         concat=work/"concat.txt"
