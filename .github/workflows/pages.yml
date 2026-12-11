@@ -21,6 +21,9 @@ jobs:
   validate:
     name: Build cinematic portfolio film and validate site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -72,6 +75,10 @@ jobs:
               raise SystemExit("; ".join(errors))
           print("Site structure, cinematic MP4, and internal anchors validated.")
           PY
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        with:
+          enablement: true
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
