@@ -66,4 +66,21 @@ Acompanhar retenção nos primeiros 3 segundos, conclusão do vídeo, visitas ao
 - Não usar nome, logo, endereço, preço ou imagens de imóvel real sem autorização.
 - Não apresentar métricas, clientes ou resultados inexistentes.
 - Confirmar licença de trilha, fontes e assets antes de cada publicação.
-- A versão renderizada atual é um master visual sem locução/trilha incorporadas; adicionar voz e trilha licenciada na finalização antes de apresentar como filme final de campanha.
+- A versão renderizada incorpora imagens de arquitetura licenciadas do Pexels, tratamento de cor, reframe vertical, movimento de câmera digital, tipografia animada por corte e trilha instrumental original sintetizada para a peça. Não há locução gravada. O roteiro de locução abaixo é uma camada opcional para uma versão futura com voz humana.
+
+
+## Master audiovisual atual — versão 01
+
+**Estrutura final (22s):**
+- 0–5s — Fachada ao entardecer: “A VISITA COMEÇA ANTES.”
+- 5–10s — Interior amplo: “O PRIMEIRO OLHAR JÁ CRIA DESEJO.”
+- 10–16s — Pé-direito e detalhes: “CADA DETALHE CONTA UMA HISTÓRIA.”
+- 16–22s — Fachada e varanda: “SEU IMÓVEL. MELHOR APRESENTADO.” / “PEÇA SEU VÍDEO”.
+
+**Locução opcional para uma versão narrada (não está no master atual):**
+
+“A visita a um imóvel começa muito antes da porta se abrir. Começa no primeiro olhar. Na luz, nos espaços, nos detalhes que fazem alguém imaginar uma nova história. Apresente cada imóvel com intenção. Creative Production. Peça seu vídeo.”
+
+**Trilha:** instrumental original sintetizada no pipeline, sem samples de terceiros. Os créditos e as páginas das quatro fontes de vídeo estão em `business/portfolio-media-credits.md`.
+
+**Produção:** `scripts/render_real_estate_film.py` baixa quatro clipes individuais do Pexels, monta a sequência vertical 1080×1920, aplica tratamento de cor, movimento, títulos e trilha original, e valida o MP4 no workflow de Pages.
