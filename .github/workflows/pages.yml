@@ -90,8 +90,8 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Required by deploy-pages to publish the generated Pages artifact.
+      id-token: write # Required for the OIDC token used by GitHub Pages deployment.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
