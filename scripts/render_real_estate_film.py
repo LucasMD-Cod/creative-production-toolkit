@@ -87,7 +87,7 @@ def main():
                 "bordercolor=black@0.45:box=1:boxcolor=black@0.18:boxborderw=24:"
                 "x=(w-text_w)/2:y=h*0.66,"
                 f"drawtext=fontfile={FONT}:text='CREATIVE PRODUCTION  /  IMÓVEIS':"
-                "fontcolor=0xC8F078:fontsize=22"
+                "fontcolor=0xC8F078:fontsize=22:"
                 "x=(w-text_w)/2:y=h*0.91"
             )
             if idx == 4:
