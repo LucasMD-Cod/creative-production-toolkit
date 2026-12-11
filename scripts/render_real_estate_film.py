@@ -78,7 +78,6 @@ def main():
             vf=(
                 "scale=1080:1920:force_original_aspect_ratio=increase,"
                 "crop=1080:1920:(in_w-out_w)/2:(in_h-out_h)/2,"
-                "zoompan=z='min(zoom+0.00018,1.035)':d=1:s=1080x1920:fps=30,"
                 "setsar=1,eq=contrast=1.08:saturation=0.88:brightness=-0.018,"
                 "colorbalance=rs=0.025:gs=0.018:bs=-0.008,"
                 "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.12:t=fill,"
@@ -97,7 +96,7 @@ def main():
                     "boxborderw=22:x=(w-text_w)/2:y=h*0.82"
                 )
             run(["ffmpeg","-y","-ss","0.3","-i",str(source),"-t",str(duration),
-                 "-vf",vf,"-an","-r","30","-c:v","libx264","-preset","medium",
+                 "-vf",vf,"-an","-r","30","-c:v","libx264","-preset","fast",
                  "-crf","17","-pix_fmt","yuv420p","-movflags","+faststart",str(part)])
             parts.append(part)
         concat=work/"concat.txt"
