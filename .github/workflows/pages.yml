@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
+      pages: write # Required by configure-pages to enable and configure the Pages site.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,8 +95,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
+      pages: write # Required by the Pages deployment API.
+      id-token: write # Required for OIDC authentication to the Pages deployment service.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
