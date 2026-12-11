@@ -63,7 +63,7 @@ jobs:
                       self.ids.add(attrs["id"])
                   if tag == "a" and attrs.get("href", "").startswith("#"):
                       self.links.append(attrs["href"][1:])
-                  if tag == "video" and not attrs.get("controls"):
+                  if tag == "video" and "controls" not in attrs:
                       self.errors.append("portfolio video must have controls")
           parser = Check()
           parser.feed(Path("site/index.html").read_text(encoding="utf-8"))
