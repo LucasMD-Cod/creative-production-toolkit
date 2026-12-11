@@ -5,12 +5,13 @@ on:
     branches: [main]
     paths:
       - "site/**"
-      - "examples/remotion-motion-demo/**"
+      - "business/**"
+      - "scripts/render_real_estate_film.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 concurrency:
-  group: pages-${{ github.workflow }}-${{ github.ref }}
+  group: pages-\${{ github.workflow }}-\${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -18,30 +19,26 @@ permissions:
 
 jobs:
   validate:
-    name: Render and validate public site
+    name: Build cinematic portfolio film and validate site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: examples/remotion-motion-demo/package.json
-      - name: Install video dependencies
-        working-directory: examples/remotion-motion-demo
-        run: npm install --no-audit --no-fund
-      - name: Render Instagram portfolio film
-        working-directory: examples/remotion-motion-demo
-        run: npm run render:instagram
-      - name: Validate public site
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Render original 9:16 real-estate film
+        run: python3 scripts/render_real_estate_film.py
+      - name: Validate public site and rendered film
         run: |
           test -s site/index.html
           test -s site/styles.css
           test -s site/app.js
           test -s site/config.js
           test -s examples/remotion-motion-demo/renders/real-estate-film.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 examples/remotion-motion-demo/renders/real-estate-film.mp4 | grep -qx '1080x1920'
           if grep -q 'your-business-email@example.com' site/config.js; then
             echo "Replace the example email before enabling contact." >&2
             exit 1
@@ -73,7 +70,7 @@ jobs:
           errors += ["missing semantic element: " + x for x in sorted(required-parser.tags)]
           if errors:
               raise SystemExit("; ".join(errors))
-          print("Site structure, portfolio video, and internal anchors validated.")
+          print("Site structure, cinematic MP4, and internal anchors validated.")
           PY
       - name: Prepare Pages artifact
         run: |
@@ -90,11 +87,12 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     permissions:
-      pages: write # Required by deploy-pages to publish the generated Pages artifact.
-      id-token: write # Required for the OIDC token used by GitHub Pages deployment.
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
